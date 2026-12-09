@@ -316,84 +316,87 @@ p {
   color: var(--white);
 }
 
-/* ---------- Hero ---------- */
-.hero {
+/* ---------- Welcome (home) ---------- */
+.welcome {
   position: relative;
   overflow: hidden;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
   background:
     radial-gradient(circle at 88% 12%, rgba(42, 164, 224, 0.2), transparent 42%),
     radial-gradient(circle at 0% 100%, rgba(110, 29, 58, 0.06), transparent 40%),
     linear-gradient(180deg, var(--mist) 0%, var(--white) 100%);
-  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+  text-align: center;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
+.welcome-inner {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
-.hero h1 em {
+.welcome h1 {
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.welcome h1 em {
   font-style: italic;
   color: var(--wine);
 }
-.hero-crest {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 6px solid var(--sky);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  padding: 2.4rem 2rem;
-  display: grid;
-  gap: 1.5rem;
-  justify-items: center;
+.welcome .eyebrow {
+  justify-content: center;
 }
-.hero-crest img {
-  height: 170px;
-  width: auto;
+.destination-title {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
 }
-.crest-caption {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--navy);
-  text-align: center;
-  margin: 0;
+.destinations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 2rem;
 }
-
-/* ---------- Campus cards (home) ---------- */
-.campus-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
-  margin-top: 2.5rem;
-}
-.campus-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 2.2rem 2rem;
+.bubble {
+  width: min(340px, 100%);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 2.4rem 2rem 2.2rem;
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+  box-shadow: 0 18px 40px -24px rgba(11, 31, 75, 0.45);
+  color: var(--ink);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.campus-card:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-3px);
+.bubble:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--sky);
+  box-shadow: 0 28px 50px -24px rgba(42, 164, 224, 0.55);
+  color: var(--ink);
 }
-.campus-card img {
-  height: 96px;
+.bubble img {
+  height: 130px;
   width: auto;
+  margin-bottom: 0.4rem;
 }
-.campus-card .tag {
+.bubble-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.bubble-sub {
+  font-size: 0.95rem;
   color: var(--wine);
   font-weight: 700;
-  font-size: 0.9rem;
-  margin: 0;
 }
-.campus-card .btn {
-  align-self: flex-start;
-  margin-top: auto;
-}
+
 
 /* ---------- Page header ---------- */
 .page-head {
@@ -644,9 +647,7 @@ p {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .hero-grid,
   .hours-block,
-  .campus-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -705,8 +706,8 @@ p {
   .footer-grid {
     grid-template-columns: 1fr;
   }
-  .hero-crest img {
-    height: 130px;
+  .bubble img {
+    height: 100px;
   }
   .footer-logos img {
     height: 68px;
