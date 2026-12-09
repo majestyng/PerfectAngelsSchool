@@ -1,3 +1,4 @@
+import Anthem from "../components/Anthem";
 import Motto from "../components/Motto";
 import PageHeader from "../components/PageHeader";
 import Statement, { Meaning } from "../components/Statement";
@@ -64,6 +65,8 @@ export default function NurseryPrimary() {
           />
         </div>
       </section>
+
+      <Anthem />
 
       <Motto>BELIEVE • ACHIEVE • SUCCEED</Motto>
     </>

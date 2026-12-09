@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
+import SubNav from "./SubNav";
 import { EMAIL, OFFICE_HOURS } from "../data/content";
 
 export default function Layout() {
@@ -20,6 +21,7 @@ export default function Layout() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
+      <SubNav />
       <main id="main">
         <Outlet />
       </main>

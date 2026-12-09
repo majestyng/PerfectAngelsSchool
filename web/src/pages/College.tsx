@@ -1,3 +1,4 @@
+import Anthem from "../components/Anthem";
 import Motto from "../components/Motto";
 import PageHeader from "../components/PageHeader";
 import Statement from "../components/Statement";
@@ -43,6 +44,8 @@ export default function College() {
           </div>
         </div>
       </section>
+
+      <Anthem />
 
       <Motto>EXCELLENCE IN LEARNING • CHARACTER FOR LIFE • LEADERSHIP FOR THE FUTURE</Motto>
     </>

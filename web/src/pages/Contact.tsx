@@ -1,5 +1,7 @@
+import ComingSoon from "../components/ComingSoon";
 import PageHeader from "../components/PageHeader";
-import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS } from "../data/content";
+import SchoolContact from "../components/SchoolContact";
+import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS, whatsappUrl } from "../data/content";
 
 export default function Contact() {
   return (
@@ -12,31 +14,38 @@ export default function Contact() {
 
       <section>
         <div className="wrap contact-grid">
-          {[
-            { title: "Nursery & Primary School", campus: NURSERY_PRIMARY },
-            { title: "Perfect Angels College", campus: COLLEGE },
-          ].map(({ title, campus }) => (
-            <article className="contact-card" key={campus.name}>
-              <h3>{title}</h3>
-              <address>{campus.address}</address>
-              <ul>
-                {campus.phones.map((phone) => (
-                  <li key={phone}>
-                    <a href={`tel:${phone}`}>{phone}</a>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          <SchoolContact campus={NURSERY_PRIMARY} label="Primary school" />
+          <SchoolContact campus={COLLEGE} label="Secondary school" />
         </div>
       </section>
 
       <section className="section-alt">
         <div className="wrap hours-block">
           <div>
-            <span className="eyebrow">Visit us</span>
-            <h2>Office hours</h2>
-            <p className="lead">Our office is open at both campus locations.</p>
+            <span className="eyebrow">Chat with us</span>
+            <h2>WhatsApp &amp; office hours</h2>
+            <p className="lead">
+              Message either campus on WhatsApp for a quick reply, or write to{" "}
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            </p>
+            <div className="actions">
+              <a
+                className="btn btn-solid"
+                href={whatsappUrl(NURSERY_PRIMARY.phones[0])}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Primary school
+              </a>
+              <a
+                className="btn"
+                href={whatsappUrl(COLLEGE.phones[0])}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp College
+              </a>
+            </div>
           </div>
           <div className="hours-badge">
             <div className="time">
@@ -48,13 +57,14 @@ export default function Contact() {
       </section>
 
       <section>
-        <div className="wrap email-block">
-          <span className="eyebrow">Write to us</span>
-          <h2>Email</h2>
-          <p className="lead">
-            For enquiries, admission questions or general information, write to us at{" "}
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-          </p>
+        <div className="wrap feature-grid">
+          <ComingSoon title="Feedback form" />
+          <ComingSoon title="Live chat support" />
+          <ComingSoon
+            title="Social media"
+            note="Facebook and TikTok links for each campus will appear here."
+          />
+          <ComingSoon title="Emergency notice board" />
         </div>
       </section>
     </>
