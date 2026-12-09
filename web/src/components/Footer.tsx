@@ -1,5 +1,12 @@
 import { useLocation } from "react-router-dom";
-import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS, copyrightFor } from "../data/content";
+import {
+  COLLEGE,
+  EMAIL,
+  NURSERY_PRIMARY,
+  OFFICE_HOURS,
+  copyrightFor,
+  mapsSearchUrl,
+} from "../data/content";
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -19,7 +26,16 @@ export default function Footer() {
           ].map(({ title, campus }) => (
             <div key={campus.name}>
               <h4>{title}</h4>
-              <p>{campus.address}</p>
+              <p>
+                <a
+                  href={mapsSearchUrl(campus.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="address-link"
+                >
+                  {campus.address}
+                </a>
+              </p>
               <p>
                 {campus.phones.map((phone, i) => (
                   <span key={phone}>

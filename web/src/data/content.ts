@@ -27,6 +27,10 @@ export const COLLEGE: Campus = {
   phones: ["09161818931", "09164446866", "09075579967"],
 };
 
+export function mapsSearchUrl(address: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
+
 export const COPYRIGHT: Record<"nursery-primary" | "college" | "general", string> = {
   "nursery-primary": "© Since 2014, Perfect Angels Schools. All rights reserved.",
   college: "© Since 2022, Perfect Angels Schools. All rights reserved.",

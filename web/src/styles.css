@@ -630,6 +630,11 @@ p {
 .footer-grid a:hover {
   color: var(--sky);
 }
+.footer-grid a.address-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 1.2rem 0;
