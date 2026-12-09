@@ -179,6 +179,10 @@ p {
   height: 52px;
   background: var(--line);
 }
+.logo-single img {
+  height: 84px;
+  width: auto;
+}
 
 .nav {
   display: flex;
@@ -615,6 +619,12 @@ p {
   gap: 2.5rem;
   padding: 2.8rem 0;
 }
+.footer-grid-two {
+  grid-template-columns: 1fr 1fr;
+}
+.footer-single-logo {
+  height: 110px !important;
+}
 .footer-grid h4 {
   font-size: 1.4rem;
   color: var(--white);
@@ -1047,6 +1057,9 @@ p {
   }
   .verse p {
     font-size: 1.2rem;
+  }
+  .footer-grid-two {
+    grid-template-columns: 1fr;
   }
 }
 

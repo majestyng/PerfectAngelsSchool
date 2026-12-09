@@ -2,7 +2,7 @@ import { ANTHEM, ANTHEM_IMAGE } from "../data/content";
 
 export default function Anthem() {
   return (
-    <section className="anthem" aria-labelledby="anthem-title">
+    <section className="anthem" id="anthem" aria-labelledby="anthem-title">
       <div className="wrap anthem-inner">
         <img className="anthem-image" src={ANTHEM_IMAGE} alt="School anthem" />
         <span className="eyebrow">Our song</span>

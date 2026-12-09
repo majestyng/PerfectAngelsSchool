@@ -1,18 +1,21 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import SubNav from "./SubNav";
-import { EMAIL, OFFICE_HOURS } from "../data/content";
+import { EMAIL, OFFICE_HOURS, schoolFor } from "../data/content";
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  const school = schoolFor(pathname);
+
   return (
     <>
       <ScrollToTop />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header />
+      <Header school={school} />
       <div className="hours-strip">
         <div className="wrap hours-strip-inner">
           <span>
@@ -21,7 +24,7 @@ export default function Layout() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
-      <SubNav />
+      {!school && <SubNav />}
       <main id="main">
         <Outlet />
       </main>

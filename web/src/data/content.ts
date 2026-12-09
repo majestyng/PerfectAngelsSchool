@@ -110,14 +110,39 @@ export const COPYRIGHT: Record<"nursery-primary" | "college" | "general", string
   general: "© Perfect Angels Schools. All rights reserved.",
 };
 
+export type SchoolKey = "nursery-primary" | "college";
+
+export interface School {
+  key: SchoolKey;
+  campus: Campus;
+  menu: { to: string; label: string; end?: boolean }[];
+}
+
+function schoolMenu(base: string): School["menu"] {
+  return [
+    { to: base, label: "Our school", end: true },
+    { to: `${base}#anthem`, label: "School anthem" },
+    { to: "/admissions", label: "Admissions" },
+    { to: "/academics", label: "Academics" },
+    { to: "/parents", label: "Parents" },
+  ];
+}
+
+const SCHOOLS: School[] = [
+  { key: "nursery-primary", campus: NURSERY_PRIMARY, menu: schoolMenu("/nursery-primary") },
+  { key: "college", campus: COLLEGE, menu: schoolMenu("/college") },
+];
+
+export function schoolFor(pathname: string): School | null {
+  return (
+    SCHOOLS.find(
+      (s) => pathname === `/${s.key}` || pathname.startsWith(`/${s.key}/`),
+    ) ?? null
+  );
+}
+
 export function copyrightFor(pathname: string): string {
-  if (pathname === "/nursery-primary" || pathname.startsWith("/nursery-primary/")) {
-    return COPYRIGHT["nursery-primary"];
-  }
-  if (pathname === "/college" || pathname.startsWith("/college/")) {
-    return COPYRIGHT.college;
-  }
-  return COPYRIGHT.general;
+  return COPYRIGHT[schoolFor(pathname)?.key ?? "general"];
 }
 
 export const PILLARS = [
