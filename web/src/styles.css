@@ -1,0 +1,727 @@
+/* Perfect Angels Schools
+   Palette: navy #0B1F4B, sky #2AA4E0, wine #6E1D3A, white #FFFFFF, mist #F3F9FD */
+
+:root {
+  --navy: #0b1f4b;
+  --navy-2: #13306b;
+  --sky: #2aa4e0;
+  --sky-soft: #d9effb;
+  --wine: #6e1d3a;
+  --wine-deep: #521329;
+  --white: #ffffff;
+  --mist: #f3f9fd;
+  --ink: #16233f;
+  --muted: #5a6a85;
+  --line: #d6e3ef;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow: 0 24px 48px -28px rgba(11, 31, 75, 0.4);
+  --wrap: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--sky);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--wine);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--navy);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+}
+
+section {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+.section-alt {
+  background: var(--mist);
+}
+
+/* ---------- Type scale ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--navy);
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+}
+h3 {
+  font-size: 1.55rem;
+}
+p {
+  margin: 0 0 1em;
+  max-width: 66ch;
+}
+.lead {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 44px;
+  height: 3px;
+  background: var(--sky);
+  border-radius: 2px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.8rem 0;
+}
+.logo-pair {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.logo-pair img {
+  height: 64px;
+  width: auto;
+}
+.logo-pair .logo-college {
+  height: 72px;
+}
+.logo-divider {
+  width: 1px;
+  height: 52px;
+  background: var(--line);
+}
+
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--wine);
+  border-bottom-color: var(--wine);
+}
+.nav a.nav-cta {
+  background: var(--wine);
+  color: var(--white);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  border: none;
+}
+.nav a.nav-cta:hover,
+.nav a.nav-cta.active {
+  background: var(--wine-deep);
+  color: var(--white);
+  border-bottom-color: transparent;
+}
+
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  margin-left: -10px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+.menu-icon {
+  top: 50%;
+  margin-top: -1px;
+}
+.menu-icon::before {
+  top: -6px;
+  left: 0;
+  margin: 0;
+}
+.menu-icon::after {
+  top: 6px;
+  left: 0;
+  margin: 0;
+}
+.menu-toggle[aria-expanded="true"] .menu-icon {
+  background: transparent;
+}
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------- Hours strip ---------- */
+.hours-strip {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.92rem;
+}
+.hours-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0;
+}
+.hours-strip strong {
+  color: var(--sky-soft);
+  font-weight: 600;
+}
+.hours-strip a {
+  color: var(--sky-soft);
+}
+.hours-strip a:hover {
+  color: var(--white);
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  background: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-solid {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-solid:hover {
+  background: var(--navy-2);
+  border-color: var(--navy-2);
+  color: var(--white);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(42, 164, 224, 0.2), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(110, 29, 58, 0.06), transparent 40%),
+    linear-gradient(180deg, var(--mist) 0%, var(--white) 100%);
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--wine);
+}
+.hero-crest {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--sky);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 2.4rem 2rem;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+}
+.hero-crest img {
+  height: 170px;
+  width: auto;
+}
+.crest-caption {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--navy);
+  text-align: center;
+  margin: 0;
+}
+
+/* ---------- Campus cards (home) ---------- */
+.campus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+.campus-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.campus-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+.campus-card img {
+  height: 96px;
+  width: auto;
+}
+.campus-card .tag {
+  color: var(--wine);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.campus-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------- Page header ---------- */
+.page-head {
+  background: var(--mist);
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.page-head .lead {
+  max-width: 60ch;
+}
+
+/* ---------- Statements (vision / mission / aim) ---------- */
+.statement-stack {
+  display: grid;
+  gap: 2.5rem;
+}
+.statement {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.statement h3 {
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--wine);
+}
+.statement blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  line-height: 1.35;
+  color: var(--navy);
+  max-width: 34ch;
+}
+.meaning {
+  margin-top: 1.4rem;
+}
+.meaning-heading {
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.means {
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+.means li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+.means li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 10px;
+  background: var(--sky);
+  border-radius: 50%;
+}
+
+/* ---------- Motto band ---------- */
+.motto {
+  background: var(--wine);
+  color: var(--white);
+  text-align: center;
+  padding: 2.8rem 0;
+}
+.motto p {
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  letter-spacing: 0.04em;
+  max-width: none;
+}
+
+/* ---------- Pillars ---------- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.pillar {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--sky);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 1.8rem 1.6rem;
+}
+.pillar-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--sky);
+  margin-bottom: 0.4rem;
+}
+.pillar h3 {
+  font-size: 1.5rem;
+}
+
+/* ---------- Hours block ---------- */
+.hours-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.hours-badge {
+  background: var(--sky-soft);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  text-align: center;
+}
+.hours-badge .time {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+.hours-badge .time span {
+  color: var(--sky);
+}
+.hours-badge p {
+  margin: 0.6rem auto 0;
+  color: var(--navy-2);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+.contact-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  background: var(--white);
+}
+.contact-card h3 {
+  font-size: 1.6rem;
+}
+.contact-card address {
+  font-style: normal;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.contact-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.contact-card li a {
+  color: var(--navy);
+  font-weight: 600;
+}
+.contact-card li a:hover {
+  color: var(--wine);
+}
+
+.email-block h2 {
+  margin-bottom: 0.4em;
+}
+.email-block a {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/* ---------- Not found ---------- */
+.not-found {
+  text-align: left;
+}
+.not-found .btn {
+  margin-top: 1rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy);
+  color: #c9dcee;
+  padding-top: 3.5rem;
+  font-size: 0.97rem;
+}
+.footer-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  flex-wrap: wrap;
+}
+.footer-logos img {
+  height: 86px;
+  width: auto;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 6px;
+}
+.footer-logos .college-logo {
+  height: 96px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding: 2.8rem 0;
+}
+.footer-grid h4 {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin: 0 0 0.8rem;
+}
+.footer-grid p {
+  margin: 0 0 0.6rem;
+  max-width: none;
+}
+.footer-grid a {
+  color: var(--white);
+}
+.footer-grid a:hover {
+  color: var(--sky);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1.2rem 0;
+  text-align: center;
+  color: #9fb9d3;
+  font-size: 0.92rem;
+}
+.footer-bottom a {
+  color: var(--sky-soft);
+  font-weight: 700;
+}
+.footer-bottom a:hover {
+  color: var(--white);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-grid,
+  .hours-block,
+  .campus-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .statement {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1rem;
+  }
+  .header-row {
+    flex-wrap: wrap;
+  }
+  .logo-pair img {
+    height: 52px;
+  }
+  .logo-pair .logo-college {
+    height: 58px;
+  }
+  .logo-divider {
+    height: 40px;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 0.5rem;
+  }
+  .nav.nav-open {
+    display: flex;
+  }
+  .nav a {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav a.nav-cta {
+    margin-top: 0.8rem;
+    text-align: center;
+    border-bottom: none;
+  }
+  .pillars,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-crest img {
+    height: 130px;
+  }
+  .footer-logos img {
+    height: 68px;
+  }
+  .footer-logos .college-logo {
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

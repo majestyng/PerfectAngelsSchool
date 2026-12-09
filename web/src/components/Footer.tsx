@@ -1,0 +1,48 @@
+import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS } from "../data/content";
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-logos">
+          <img src={NURSERY_PRIMARY.logo} alt={`${NURSERY_PRIMARY.name} logo`} />
+          <img className="college-logo" src={COLLEGE.logo} alt={`${COLLEGE.name} logo`} />
+        </div>
+
+        <div className="footer-grid">
+          {[
+            { title: "Nursery & Primary", campus: NURSERY_PRIMARY },
+            { title: COLLEGE.name, campus: COLLEGE },
+          ].map(({ title, campus }) => (
+            <div key={campus.name}>
+              <h4>{title}</h4>
+              <p>{campus.address}</p>
+              <p>
+                {campus.phones.map((phone, i) => (
+                  <span key={phone}>
+                    {i > 0 && <br />}
+                    <a href={`tel:${phone}`}>{phone}</a>
+                  </span>
+                ))}
+              </p>
+            </div>
+          ))}
+          <div>
+            <h4>Contact</h4>
+            <p>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+            <p>Office hours: {OFFICE_HOURS}, both campuses.</p>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          Developed by{" "}
+          <a href="https://majolat2000.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Majesty &#8599;
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
