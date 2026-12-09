@@ -1,6 +1,9 @@
-import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS } from "../data/content";
+import { useLocation } from "react-router-dom";
+import { COLLEGE, EMAIL, NURSERY_PRIMARY, OFFICE_HOURS, copyrightFor } from "../data/content";
 
 export default function Footer() {
+  const { pathname } = useLocation();
+
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -37,10 +40,13 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          Developed by{" "}
-          <a href="https://majolat2000.vercel.app/" target="_blank" rel="noopener noreferrer">
-            Majesty &#8599;
-          </a>
+          <p className="copyright">{copyrightFor(pathname)}</p>
+          <p>
+            Developed by{" "}
+            <a href="https://majolat2000.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Majesty &#8599;
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -637,6 +637,13 @@ p {
   color: #9fb9d3;
   font-size: 0.92rem;
 }
+.footer-bottom p {
+  margin: 0 0 0.35rem;
+  max-width: none;
+}
+.footer-bottom p:last-child {
+  margin-bottom: 0;
+}
 .footer-bottom a {
   color: var(--sky-soft);
   font-weight: 700;

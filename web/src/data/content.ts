@@ -27,6 +27,22 @@ export const COLLEGE: Campus = {
   phones: ["09161818931", "09164446866", "09075579967"],
 };
 
+export const COPYRIGHT: Record<"nursery-primary" | "college" | "general", string> = {
+  "nursery-primary": "© Since 2014, Perfect Angels Schools. All rights reserved.",
+  college: "© Since 2022, Perfect Angels Schools. All rights reserved.",
+  general: "© Perfect Angels Schools. All rights reserved.",
+};
+
+export function copyrightFor(pathname: string): string {
+  if (pathname === "/nursery-primary" || pathname.startsWith("/nursery-primary/")) {
+    return COPYRIGHT["nursery-primary"];
+  }
+  if (pathname === "/college" || pathname.startsWith("/college/")) {
+    return COPYRIGHT.college;
+  }
+  return COPYRIGHT.general;
+}
+
 export const PILLARS = [
   {
     title: "Excellence in learning",
