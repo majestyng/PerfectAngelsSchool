@@ -24,7 +24,7 @@ export default function Layout() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
-      {!school && <SubNav />}
+      <SubNav />
       <main id="main">
         <Outlet />
       </main>

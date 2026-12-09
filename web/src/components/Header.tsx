@@ -20,13 +20,11 @@ export default function Header({ school }: HeaderProps) {
     setOpen(false);
   }, [location.pathname]);
 
-  const menu = school ? school.menu : LINKS;
-
   return (
     <header className="site-header">
       <div className="wrap header-row">
         {school ? (
-          <Link to={school.menu[0].to} className="logo-single" aria-label={`${school.campus.name} home`}>
+          <Link to={`/${school.key}`} className="logo-single" aria-label={`${school.campus.name} home`}>
             <img src={school.campus.logo} alt={`${school.campus.name} logo`} />
           </Link>
         ) : (
@@ -49,7 +47,7 @@ export default function Header({ school }: HeaderProps) {
         </button>
 
         <nav id="main-nav" className={`nav ${open ? "nav-open" : ""}`} aria-label="Main">
-          {menu.map((item) => (
+          {LINKS.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end}>
               {item.label}
             </NavLink>
